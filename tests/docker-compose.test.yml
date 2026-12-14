@@ -8,15 +8,16 @@
 #   2. Two agent daemon nodes connected to the relay
 #   3. A test-runner container that runs pytest against the live daemons
 #
-# Note: Build contexts use the parent directory (../..) so that Go modules
-# can resolve their `replace` directives to ../agentanycast-proto.
+# Generate Go bindings in ../proto before building. The build context is
+# the workspace containing the main repo, node, relay, identity and SDK.
 
 services:
   # ── Relay (bootstrap + registry) ───────────────────────────
   relay:
     build:
       context: ../..
-      dockerfile: agentanycast-relay/Dockerfile.integration
+      dockerfile: agentanycast/tests/Dockerfile.integration
+      target: relay
     command:
       - --listen
       - /ip4/0.0.0.0/tcp/4001
@@ -40,8 +41,13 @@ services:
   node-a:
     build:
       context: ../..
-      dockerfile: agentanycast-node/Dockerfile.integration
+      dockerfile: agentanycast/tests/Dockerfile.integration
+      target: node
+    volumes:
+      - ./node.integration.toml:/etc/agentanycast/node.toml:ro
     command:
+      - --config
+      - /etc/agentanycast/node.toml
       - --grpc-listen
       - tcp://0.0.0.0:50051
       - --log-level
@@ -64,8 +70,13 @@ services:
   node-b:
     build:
       context: ../..
-      dockerfile: agentanycast-node/Dockerfile.integration
+      dockerfile: agentanycast/tests/Dockerfile.integration
+      target: node
+    volumes:
+      - ./node.integration.toml:/etc/agentanycast/node.toml:ro
     command:
+      - --config
+      - /etc/agentanycast/node.toml
       - --grpc-listen
       - tcp://0.0.0.0:50061
       - --log-level
@@ -88,7 +99,8 @@ services:
   test-runner:
     build:
       context: ../..
-      dockerfile: agentanycast-python/Dockerfile.test
+      dockerfile: agentanycast/tests/Dockerfile.integration
+      target: test-runner
     environment:
       - NODE_A_GRPC=node-a:50051
       - NODE_B_GRPC=node-b:50061

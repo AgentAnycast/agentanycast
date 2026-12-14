@@ -1,0 +1,7 @@
+version: v2
+plugins:
+  # Python code generation
+  - remote: buf.build/protocolbuffers/python:v34.1
+    out: gen/python
+  - remote: buf.build/grpc/python:v1.78.0
+    out: gen/python

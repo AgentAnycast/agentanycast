@@ -181,7 +181,7 @@ A comprehensive checklist for deploying AgentAnycast in production environments.
 ## Scaling
 
 - [ ] Tune relay `--max-reservations` based on expected agent count (default: 128)
-- [ ] Review relay resource limits (per-peer: 4 reservations, per-IP: 8, per-connection: 128 KiB / 2 min)
+- [ ] Review relay resource limits (defaults of one reservation per peer, eight per IP, 128 KiB per direction per circuit and a two-minute circuit lifetime)
 - [ ] For multi-relay federation, configure `--federation-peers` on each relay:
   ```bash
   # Relay 1 (US East)

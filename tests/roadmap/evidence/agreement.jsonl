@@ -1,0 +1,3 @@
+{"jobs": 0, "reason": "baseline-out-of-scope", "state": "declined"}
+{"jobs": 0, "state": "waiting-for-owner"}
+{"checks": 1, "jobs": 1, "pending": 0, "retention": "dispose at rehearsal end", "state": "adopt", "taskReaders": "none"}

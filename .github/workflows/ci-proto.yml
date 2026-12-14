@@ -24,6 +24,7 @@ jobs:
 
       - uses: bufbuild/buf-setup-action@v1
         with:
+          version: "1.76.0"
           github_token: ${{ github.token }}
 
       - name: Buf lint
@@ -40,10 +41,16 @@ jobs:
 
       - uses: bufbuild/buf-setup-action@v1
         with:
+          version: "1.76.0"
           github_token: ${{ github.token }}
 
       - name: Buf breaking
-        run: buf breaking --against '.git#branch=main'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          baseline="$(mktemp -d)"
+          git -C .. archive "$BASE_SHA" proto | tar -xf - -C "$baseline"
+          buf breaking --against "$baseline/proto"
 
   go-build:
     name: Go Build Check
@@ -53,10 +60,11 @@ jobs:
 
       - uses: bufbuild/buf-setup-action@v1
         with:
+          version: "1.76.0"
           github_token: ${{ github.token }}
 
       - name: Generate code from proto
-        run: buf generate
+        run: buf generate --template buf.gen.go.yaml
 
       - uses: actions/setup-go@v5
         with:
@@ -74,10 +82,11 @@ jobs:
 
       - uses: bufbuild/buf-setup-action@v1
         with:
+          version: "1.76.0"
           github_token: ${{ github.token }}
 
       - name: Generate code from proto
-        run: buf generate
+        run: buf generate --template buf.gen.python.yaml
 
       - uses: actions/setup-python@v5
         with:
@@ -90,6 +99,7 @@ jobs:
         run: |
           cd gen/python
           python -c "
+          from agentanycast.v1 import federation_pb2_grpc
           from agentanycast.v1 import common_pb2
           from agentanycast.v1 import a2a_models_pb2
           from agentanycast.v1 import agent_card_pb2
@@ -109,17 +119,19 @@ jobs:
 
       - uses: bufbuild/buf-setup-action@v1
         with:
+          version: "1.76.0"
           github_token: ${{ github.token }}
-
-      - name: Generate code from proto
-        run: buf generate
 
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
 
       - name: Install dependencies
-        run: npm install && npm install typescript @grpc/grpc-js @grpc/proto-loader
+        # Keep node_modules outside Buf's module to exclude third-party schemas.
+        run: npm install --prefix .. --ignore-scripts --no-audit --no-fund ts-proto@2.11.5 typescript@5.9.3 @grpc/grpc-js@1.14.7 @grpc/proto-loader@0.8.1 @bufbuild/protobuf@2.17.0
+
+      - name: Generate code from proto
+        run: PATH="$PWD/../node_modules/.bin:$PATH" buf generate
 
       - name: Verify generated TypeScript compiles
-        run: npx tsc --noEmit --strict --esModuleInterop --module nodenext --moduleResolution nodenext gen/ts/agentanycast/v1/*.ts
+        run: ../node_modules/.bin/tsc --noEmit --strict --esModuleInterop --module nodenext --moduleResolution nodenext gen/ts/agentanycast/v1/*.ts

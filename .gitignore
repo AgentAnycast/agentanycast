@@ -6,3 +6,7 @@
 # Proto code generation output
 proto/gen/
 proto/node_modules/
+
+# Python test and example caches
+__pycache__/
+*.py[cod]

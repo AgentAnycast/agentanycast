@@ -65,15 +65,15 @@ go build -o relay ./cmd/relay
 
 ### Relay Resource Limits
 
-The relay enforces strict per-peer and global limits:
+Defaults for the current build use [libp2p v0.47.0](https://github.com/libp2p/go-libp2p/blob/v0.47.0/p2p/protocol/circuitv2/relay/resources.go). The operator can override the total reservations and byte budget. Inspect the reservation before sizing a workload.
 
 | Limit | Value | Purpose |
 |---|---|---|
 | Duration | 2 min | Max duration of a single relayed connection |
-| Data | 128 KiB | Max data per relayed connection |
+| Data | 128 KiB | Default per direction, shared by all streams on a circuit |
 | Reservations | 128 | Global max concurrent reservations |
-| Circuits | 16 | Max concurrent active relay circuits |
-| Per Peer | 4 | Max reservations per Peer ID |
+| Circuits | 16 | Max concurrent circuits per peer |
+| Per Peer | 1 | Max reservations per Peer ID |
 | Per IP | 8 | Max reservations per IP address |
 
 ### Skill Registry Limits
@@ -370,13 +370,9 @@ If the HTTP bridge is enabled:
 
 ### Relay Trust Model
 
-The relay is a **zero-knowledge forwarder**:
+The [libp2p circuit relay](https://github.com/libp2p/specs/blob/master/relay/circuit-v2.md) handles peer identities and circuit reservations. It can observe traffic volume and timing or interrupt a connection. On an encrypted peer connection, the two daemons protect the payload between them. The endpoints and their local applications still process plaintext. Treat each host as part of the trust boundary.
 
-- All traffic is end-to-end encrypted with Noise_XX before reaching the relay
-- The relay cannot decrypt, inspect, or modify message content
-- The relay sees only: source Peer ID, destination Peer ID, and encrypted bytes
-- You can run your own relay — no trust in third-party infrastructure required
-- The skill registry stores only metadata (skill IDs, tags, Peer IDs) — no message content
+A relay operator running a skill registry can also read the information submitted to that registry. Only register capabilities you intend to disclose. A reservation provides connectivity. The service owner must authorize each caller and operation.
 
 ### mDNS Considerations
 

@@ -1,0 +1,10 @@
+[
+  {"id":"post","command":"request","method":"POST","path":"/handoff?tag=one&tag=two%20words","input":"release evidence","status":201,"upstream":true},
+  {"id":"read","command":"request","method":"GET","path":"/handoff?version=4","status":200,"upstream":true},
+  {"id":"delete","command":"request","method":"DELETE","path":"/handoff","status":204,"upstream":true},
+  {"id":"challenge","command":"request","method":"POST","path":"/handoff","input":"check","wrongToken":true,"status":401,"upstream":true},
+  {"id":"unpaired","command":"request","method":"POST","path":"/handoff","input":"check","foreign":true,"status":403,"upstream":false},
+  {"id":"route","command":"request","method":"GET","path":"/other","status":403,"upstream":false},
+  {"id":"method","command":"request","method":"PUT","path":"/handoff","status":405,"upstream":false},
+  {"id":"version","command":"a2a","method":"POST","path":"/handoff","input":"{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"GetTask\",\"params\":{\"id\":\"fixture\"}}","status":201,"upstream":true}
+]

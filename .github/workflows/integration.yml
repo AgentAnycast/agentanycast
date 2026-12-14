@@ -12,6 +12,28 @@ permissions:
   contents: read
 
 jobs:
+  wire-profile:
+    name: Private HTTP direct profile
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: tests/roadmap/profile_peer/go.mod
+          cache-dependency-path: tests/roadmap/profile_peer/go.sum
+      - name: Check standalone test peer and direct transport vectors
+        working-directory: tests/roadmap/profile_peer
+        env:
+          GOWORK: "off"
+        run: |
+          go build -mod=readonly -o "$RUNNER_TEMP/profile_peer" .
+          go mod verify
+          go vet ./conformance
+          go test -race ./conformance
+          go build -mod=readonly -o "$RUNNER_TEMP/check" ./conformance
+          "$RUNNER_TEMP/check" --caller "$RUNNER_TEMP/profile_peer" --owner "$RUNNER_TEMP/profile_peer"
+
   e2e:
     name: E2E Integration Tests
     runs-on: ubuntu-latest
@@ -20,6 +42,8 @@ jobs:
     steps:
       - name: Checkout main repo
         uses: actions/checkout@v4
+        with:
+          path: agentanycast
 
       - name: Checkout relay
         uses: actions/checkout@v4
@@ -39,24 +63,26 @@ jobs:
           repository: agentanycast/agentanycast-python
           path: agentanycast-python
 
+      - name: Checkout identity verifier
+        uses: actions/checkout@v4
+        with:
+          repository: agentanycast/agentanycast-identity
+          path: agentanycast-identity
+
       # Proto code generation for Go builds.
       - uses: bufbuild/buf-setup-action@v1
         with:
           github_token: ${{ github.token }}
 
       - name: Generate Go code from proto
-        working-directory: proto
-        run: buf generate
-
-      - name: Configure node proto replace
-        working-directory: agentanycast-node
-        run: go mod edit -replace github.com/agentanycast/agentanycast-proto=../proto
+        working-directory: agentanycast/proto
+        run: buf generate --template buf.gen.go.yaml
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
       - name: Run E2E tests via Docker Compose
-        working-directory: tests
+        working-directory: agentanycast/tests
         run: |
           docker compose -f docker-compose.test.yml up \
             --build \
@@ -65,5 +91,5 @@ jobs:
 
       - name: Collect logs on failure
         if: failure()
-        working-directory: tests
+        working-directory: agentanycast/tests
         run: docker compose -f docker-compose.test.yml logs

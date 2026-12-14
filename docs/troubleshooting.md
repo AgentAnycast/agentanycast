@@ -300,11 +300,11 @@ This is especially useful when diagnosing daemon startup failures or connection 
 
 **Possible Causes:**
 - The connection was interrupted during the stream.
-- The relay's data limit (128 KiB per connection) was exceeded for relayed connections.
+- The relay's data limit (default 128 KiB per direction on a circuit) was exceeded for relayed connections.
 - Memory pressure on the sender or receiver.
 
 **Solution:**
-1. For large artifacts over relayed connections, reduce chunk sizes to stay within the 128 KiB relay data limit.
+1. Check the actual reservation budget. Smaller chunks still consume the same circuit quota. Resume a supported download by verified offset on a fresh circuit, or use an authorized direct path. Verify the final size and digest before using the result.
 2. Ensure direct connectivity between peers for large transfers.
 3. Check stream metrics:
    ```bash

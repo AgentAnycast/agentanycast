@@ -3,7 +3,7 @@
 **Status:** Draft
 **Authors:** AgentAnycast Team
 **Created:** 2026-03-19
-**Target Release:** v0.9
+**Target Release:** To be scheduled using the [development roadmap](../development-roadmap.md#maintenance).
 
 ## Summary
 
@@ -125,7 +125,7 @@ The relay already supports WebTransport via `--enable-webtransport`. Additional 
 
 ## Decision
 
-Deferred to v0.9. The WebTransport gateway approach is the most viable path forward, but it requires significant relay-side work that should not block v0.7 (observability) or v0.8 (enterprise readiness) milestones.
+Scheduling follows the [development roadmap](../development-roadmap.md#maintenance). Re-evaluate the WebTransport gateway approach, browser-specific SDK, and relay trust boundary when the roadmap's browser-runtime entry conditions are met.
 
 ## Open Questions
 

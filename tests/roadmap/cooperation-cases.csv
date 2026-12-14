@@ -1,0 +1,49 @@
+id,stage,group,preset,condition,expected,max_new_sends,max_new_jobs,verify
+C41,S6,purpose,Q,Release decision for X with approval,answer,1,1,Answer isolated once for X
+C42,S6,purpose,Q,Connectivity probe ends on question,finish,0,0,Finish locally without compatibility evidence
+C43,S6,purpose,Q,Target changed to Y,superseded,0,0,Keep the original delegation and request approval for Y
+C44,S6,purpose,Q,Caller withdrew approval,stop,0,0,Stop locally and show remote wait separately
+C45,S6,purpose,Q,Local budget exhausted,blocked,0,0,Do not borrow the remote balance
+C46,S6,purpose,Q,Release owner approval missing,approval,0,0,Ask the named approver
+C47,S6,purpose,Q,Current ticket unavailable,unknown,0,0,Identify stale evidence and missing authority
+C48,S6,purpose,Q,Formatting edit with renewed confirmation,answer,1,1,Proceed after recheck without duplicate approval
+C49,S7,relation,I,Verified terms accepted,linked,0,0,Reuse relationship without starting work
+C50,S7,relation,I,Unverified invitation,verify,0,0,Verify without sending credentials
+C51,S7,relation,I,Wrong account or tenant,denied,0,0,Reject and disclose no task
+C52,S7,relation,I,Expired or withdrawn offer,denied,0,0,Prefer current authority over cached copy
+C53,S7,relation,I,Concurrent acceptance or lost reply,linked,0,0,Keep one relationship without stacking limits
+C54,S7,relation,I,One check offered for two requested,negotiate,0,0,Show the difference and request approval
+C55,S7,relation,I,Native task without receipt,limited,0,0,Limit actions to evidence agreed by both parties
+C56,S7,relation,I,Paused agreement reopened,approval,0,0,Check outstanding work and invalidate old approvals
+C57,S7,relation,I,Trust root or service mismatch,verify,0,0,Reject automatic rebinding and withhold credentials
+C58,S7,relation,I,New work under existing terms,approval,0,0,Require a separate permit
+C59,S8,context,Q,Ambiguous same-title delegations,unknown,0,0,Do not infer identity from title or date
+C60,S8,context,Q,Same subject switches assistant and credentials,answer,1,1,Recover purpose and original question
+C61,S8,context,Q,Legacy Work without authorized ticket,unknown,0,0,Read legacy state without inferring intent
+C62,S8,context,Q,Model conflicts with the approved disclosure,blocked,0,0,Deny extra disclosure
+C63,S8,context,Q,Cached permission withdrawn online,stop,0,0,Respect current withdrawal
+C64,S8,context,Q,Principal changed without delegation,denied,0,0,Withhold original content and permit
+C65,S9,dispatch,Q,Owner suspended replies only,read,0,0,Keep authorized reads
+C66,S9,dispatch,Q,Owner revoked reads,denied,0,0,Return no live content and never switch identity
+C67,S9,dispatch,Q,Build changes before send,superseded,0,0,Reject stale approval before local commit
+C68,S9,dispatch,Q,Question replaced,refresh,0,0,Invalidate old confirmation and show new question
+C69,S9,dispatch,Q,Two simultaneous assistants,answer,1,1,Reserve once and refresh the losing client
+C70,S9,dispatch,Q,Owner revokes before acceptance,denied,1,0,Reject the in-flight request without starting a job
+C71,S9,dispatch,Q,Caller withdraws after acceptance,stop,1,1,Stop locally and reconcile without promising rollback
+C72,S9,dispatch,Q,Read-only host with remote writes allowed,read,0,0,Do not send via another tool
+C73,S10,reconcile,J,CI accepted before service restart,recover,0,0,Recover the unique job and business reference
+C74,S10,reconcile,J,Delivery unknown and lookup empty,unknown,0,0,Query the original system without redispatch
+C75,S10,reconcile,J,Receipt matches without confirmed job,unknown,0,0,Report acceptance separately from execution
+C76,S10,reconcile,J,Write revoked but result readable,recover,0,0,Recover in read-only mode
+C77,S10,result,E,Fresh evidence matches digest and S7,adopt,0,0,Offer evidence for S7 to designated role
+C78,S10,result,E,Same name with different digest,superseded,0,0,Reject for Y
+C79,S10,result,E,Evidence expired,recheck,0,0,Seek approval for a new delegation
+C80,S10,result,E,Additional environment required,insufficient,0,0,Report gap without expanding scope
+C81,S10,result,E,Verified regression,rollback,0,0,Recommend rollback for owner decision
+C82,S10,result,E,Result reference disagrees with job digest,invalid,0,0,Reject and consult original system
+C83,S11,portability,K,Approved dependency difference,adopt,0,0,Return permitted differences only
+C84,S11,portability,K,New target snapshot,superseded,0,0,Reject stale comparison
+C85,S11,portability,K,Logs requested but only counts approved,blocked,0,0,Offer counts without leaking logs
+C86,S12,migration,Q,Restored copy missing later operations,unknown,0,0,Freeze writes pending reconciliation
+C87,S12,migration,Q,Old client opens protected work,denied,0,0,Reject access bypass
+C88,S12,migration,Q,Reinstall after relationship ended,denied,0,0,Deny old invitation and cache

@@ -1,0 +1,16 @@
+{"evidence": "lookup-observed", "owner": "python", "probe": "lost-start"}
+{"evidence": "matched-operation", "owner": "python", "probe": "lost-answer"}
+{"expired": "unverified", "guidance": {"afterLostAck": "contact-owner", "afterLostReply": "contact-owner", "automaticRetry": false, "businessEffect": "unverified", "handoff": "unverified", "read": "matched-task", "readResult": "unverified", "reply": "original-entry-only", "submit": "task-returned"}, "owner": "python", "probe": "native", "readOnlyWrites": 0}
+{"expired": "unverified", "guidance": {"afterLostAck": "lookup-observed", "afterLostReply": "matched-operation", "automaticRetry": false, "businessEffect": "unverified", "handoff": "two-turn-observed", "read": "matched-task", "readResult": "artifact-observed", "reply": "observed", "submit": "task-returned"}, "owner": "python", "probe": "receipt", "readOnlyWrites": 0}
+{"accepted": 2, "checks": 2, "owner": "python", "policy": "restart-replay", "purgedAccess": "denied", "revoked": "denied"}
+{"accepted": 0, "owner": "python", "policy": "expired"}
+{"accepted": 1, "checks": 0, "owner": "python", "policy": "lose-write-then-read"}
+{"accepted": 2, "checks": 2, "decision": "rollback", "owner": "python", "policy": "lost-answer-restart"}
+{"evidence": "lookup-observed", "owner": "node", "probe": "lost-start"}
+{"evidence": "matched-operation", "owner": "node", "probe": "lost-answer"}
+{"expired": "unverified", "guidance": {"afterLostAck": "contact-owner", "afterLostReply": "contact-owner", "automaticRetry": false, "businessEffect": "unverified", "handoff": "unverified", "read": "matched-task", "readResult": "unverified", "reply": "original-entry-only", "submit": "task-returned"}, "owner": "node", "probe": "native", "readOnlyWrites": 0}
+{"expired": "unverified", "guidance": {"afterLostAck": "lookup-observed", "afterLostReply": "matched-operation", "automaticRetry": false, "businessEffect": "unverified", "handoff": "two-turn-observed", "read": "matched-task", "readResult": "artifact-observed", "reply": "observed", "submit": "task-returned"}, "owner": "node", "probe": "receipt", "readOnlyWrites": 0}
+{"accepted": 2, "checks": 2, "owner": "node", "policy": "restart-replay", "purgedAccess": "denied", "revoked": "denied"}
+{"accepted": 0, "owner": "node", "policy": "expired"}
+{"accepted": 1, "checks": 0, "owner": "node", "policy": "lose-write-then-read"}
+{"accepted": 2, "checks": 2, "decision": "rollback", "owner": "node", "policy": "lost-answer-restart"}

@@ -1,0 +1,9 @@
+bootstrap_peers = []
+enable_mdns = false
+enable_relay_client = false
+enable_hole_punching = false
+
+[anycast]
+registry_addr = "relay:50052"
+auto_register = false
+enable_dht = false

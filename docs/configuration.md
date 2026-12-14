@@ -341,10 +341,10 @@ These are compiled into the relay binary and enforce strict per-peer and global 
 | Limit | Value | Purpose |
 |---|---|---|
 | Duration | 2 min | Max duration of a single relayed connection |
-| Data | 128 KiB | Max data per relayed connection |
+| Data | 128 KiB | Default per direction, shared by all streams on a circuit |
 | Reservations | 128 (configurable) | Global max concurrent reservations |
-| Circuits | 16 | Max concurrent active relay circuits |
-| Per Peer | 4 | Max reservations per Peer ID |
+| Circuits | 16 | Max concurrent circuits per peer |
+| Per Peer | 1 | Max reservations per Peer ID |
 | Per IP | 8 | Max reservations per IP address |
 | Buffer Size | 4096 bytes | Internal relay buffer |
 

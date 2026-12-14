@@ -44,7 +44,7 @@ Yes. Both SDKs communicate with the same Go daemon over gRPC and use the same A2
 
 ### Is traffic encrypted through relay servers?
 
-Yes. All agent-to-agent communication is end-to-end encrypted using the Noise_XX protocol. Relay servers forward only ciphertext — they cannot read, modify, or inspect the contents of any message. There is no plaintext transport path in the codebase.
+The peer connection protects the payload between daemons. The relay handles connection metadata. Local HTTP endpoints and application processes can see task content. Review the [relay trust model](security-model.md#relay-trust-model) before sharing a service.
 
 ### How do I run multiple agents on one machine?
 
@@ -64,7 +64,7 @@ The SDK automatically restarts the daemon on the next operation (e.g., `send_tas
 
 ### Can I connect to agents behind different NATs?
 
-Yes. The daemon first attempts direct hole-punching using the DCUtR protocol. If that fails (e.g., due to symmetric NAT), it automatically falls back to routing through a relay server. From your application's perspective, the connection just works — no code changes needed.
+Sometimes. Direct connectivity depends on network policy. A relay can help if both participants can reach it and the owner has a reservation. Test the actual route with a permitted request and a denied request.
 
 ---
 
@@ -111,6 +111,6 @@ File permissions prevent access to the Unix domain socket.
 Direct hole-punching did not succeed.
 
 - This is common with symmetric NATs or strict corporate firewalls.
-- Ensure a relay is configured — the daemon will automatically fall back to relay routing.
+- Verify the configured relay address and that the owner has a current reservation.
 - If using UDP, check that your firewall allows outbound UDP traffic.
-- Verify the relay server is reachable: `agentanycast status`
+- Check the relay health endpoint on the relay host and confirm an application request from the caller.

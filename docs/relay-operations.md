@@ -211,7 +211,7 @@ Bandwidth depends on relay circuit traffic and registry gRPC calls:
 
 | Traffic Type | Estimate |
 |---|---|
-| Relay circuit data | Up to 128 KiB per relayed connection (hard limit), 2 min max duration |
+| Relay circuit data | Default 128 KiB per direction across all streams on one circuit, 2 min max duration |
 | Registry heartbeats | ~200 bytes per heartbeat, every `registry-ttl` interval per agent |
 | Federation sync | Proportional to registry size, every `federation-sync-interval` |
 | Health/metrics scrapes | Negligible |
@@ -422,8 +422,8 @@ docker compose logs relay --since 10m | grep -i "noise\|handshake"
 # Common causes:
 # 1. Relay circuit duration limit (2 min) — expected for long-lived connections;
 #    agents should establish direct connections via hole punching
-# 2. Relay data limit (128 KiB) — expected for large payloads;
-#    use streaming or direct connections for bulk data
+# 2. Relay data limit (default 128 KiB per direction on a circuit).
+#    Check the reservation. Streams on the same circuit share its quota.
 # 3. Network instability — check host network metrics
 # 4. Resource exhaustion — check max-reservations and per-peer/per-IP limits
 ```

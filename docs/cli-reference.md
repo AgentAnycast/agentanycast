@@ -8,6 +8,56 @@ The Python SDK provides a Click-based CLI for interacting with the AgentAnycast 
 pip install agentanycast
 ```
 
+### Recover an A2A call in the offline preview
+
+Use the [preview installation](private-http-profile.md#install-the-offline-preview)
+and the original service, subject, tenant and journal settings. The following
+commands require that build. A normal package index install may lack them.
+
+| Situation | Command | What it tells you |
+|---|---|---|
+| Terminal closed, message ID lost | `agentanycast task history` | Local IDs and acknowledgements, newest first. Works offline without credentials. |
+| More than 50 entries | `agentanycast task history --before ID` | Use the preceding page's non-null `nextBefore` value. |
+| Connection restored | `agentanycast task show ID` | Look up the original message ID with the original service and current credentials. |
+| Waiting for a decision | `agentanycast task pending` | Read the service's open questions. Verify the task and permissions before answering. |
+
+Local history includes original submissions and follow-ups. Two messages can
+share one task ID. An `unknown` follow-up with a task ID still needs confirmation.
+Do not resubmit to a new destination based on local history.
+See [recovery and cancellation](private-http-profile.md#use-the-task-cli-across-restarts)
+and [verified file retrieval](private-http-profile.md#fetch-a-file-from-the-task-cli).
+
+### Standalone handoff preview
+
+For the [macOS offline handoff build](../examples/12-existing-service/README.md), use
+`agentanycast task check` to test ListTasks. Direct replies are only available
+on the original call. A verifiable task history or an agreed owner receipt is required to continue writing.
+With a host-managed private work file, use `agentanycast work start` once,
+then `agentanycast work status` on the same machine after signing in again.
+Only coordinated writers may run `work answer --revision REV` or
+`work cancel --revision REV`. Start and answer read text on stdin.
+After a timeout, read status and verify the original task before any further action.
+
+Only use actions listed by the latest status. A `task-only` observation gives a read-only
+snapshot without a revision. `work reference` is an offline operator command for owner
+reconciliation. Keep the identifiers private. The optional [receipt profile](delegation-profile.md)
+requires the same `AGENTANYCAST_WORK_GRANT` from the start and disables client cancellation.
+
+In builds supporting local summaries, a host can opt in with
+`AGENTANYCAST_WORK_SUMMARY=local` before an online check. Then
+`agentanycast work local` or MCP `work_local` reads historical state without
+network access. Local access can outlive a remote grant. No write revision is
+issued. An unconfirmed operation may already have been received.
+
+For Work only, set `AGENTANYCAST_WORK_CA` to an absolute public PEM file
+containing a single service-specific CA and use an HTTPS loopback URL with
+an explicit port. The record binds the CA fingerprint and the configured
+`AGENTANYCAST_WORK_IDENTITY` mode (service, user or unverified).
+Use service for shared accounts. The setting describes the deployment.
+The upstream service still evaluates each grant. Changing the CA or mode
+requires reconciliation with the owner before starting any new work.
+The original task commands continue to use a trusted HTTP loopback route.
+
 ### Global Options
 
 | Flag | Description |

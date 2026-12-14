@@ -52,7 +52,14 @@ brew install bufbuild/buf/buf
 
 ```bash
 cd proto
-buf generate
+# Generate only the bindings needed by the Go node and relay
+buf generate --template buf.gen.go.yaml
+# Generate the Python bindings independently
+buf generate --template buf.gen.python.yaml
+# For all languages, install the TS plugin outside the Buf module
+tools="$(mktemp -d)"
+npm install --prefix "$tools" --ignore-scripts ts-proto@2.11.5
+PATH="$tools/node_modules/.bin:$PATH" buf generate
 ```
 
 Output:
@@ -66,11 +73,40 @@ gen/
 
 > `gen/` is gitignored. Downstream repos either run `buf generate` in CI or vendor the stubs.
 
+### Verify a cross-repository upgrade
+
+The Go import path remains `github.com/agentanycast/agentanycast-proto`.
+Local development uses this directory. Downstream CI checks out a pinned
+main repository revision. Advance that revision in the node and relay
+prepare-rpc actions and the Python and TypeScript CI jobs after validating
+the proposed protocol change. Keep generator versions aligned with the
+templates in this directory. Buf 1.76.0 is the current descriptor baseline.
+
+From this directory, with a fresh Python environment and the sibling SDK
+installed from its local source, verify both the message definitions and
+the RPC bindings. The descriptor is internal SDK metadata. It does not
+negotiate the external Private HTTP profile.
+
+```bash
+rpc="$(mktemp -d)"
+buf build --as-file-descriptor-set --exclude-source-info -o "$rpc/source.bin"
+python -I ../../agentanycast-python/scripts/check_rpc.py "$rpc/source.bin"
+```
+
+For an intentional schema change regenerate and review the bindings first.
+The SDK's `src/agentanycast/_generated/.proto-hash` now stores the lowercase
+SHA-256 of this descriptor file. Older packages used a source listing hash.
+Rebuild and reinstall the SDK after updating the stamp. A matching stamp
+alone cannot pass the binding checks. Compare the generated TypeScript tree
+with `../../agentanycast-ts/src/generated` and compile it before shipping.
+
 ### Lint & Breaking Change Detection
 
 ```bash
 buf lint                                    # Lint against STANDARD rules
-buf breaking --against '.git#branch=main'   # Detect breaking changes vs main
+base="$(mktemp -d)"
+git -C .. archive origin/main proto | tar -xf - -C "$base"
+buf breaking --against "$base/proto"
 ```
 
 ## Service Overview

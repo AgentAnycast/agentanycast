@@ -1,0 +1,3 @@
+{"case": "C83", "counts": {"onlyLeft": 0, "onlyRight": 4, "sameVersionDifferentHash": 9, "versionChanged": 0}, "state": "adopt"}
+{"case": "C85", "state": "blocked", "alternative": "counts"}
+{"case": "C84", "state": "superseded"}

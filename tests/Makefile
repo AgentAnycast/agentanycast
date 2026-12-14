@@ -1,14 +1,19 @@
-.PHONY: test-core test-federation test-nats test-all clean logs
+.PHONY: prepare test-core test-federation test-nats test-all clean logs
+.DEFAULT_GOAL := test-core
 
 COMPOSE := docker compose
+BUF ?= buf
 
-test-core:
+prepare:
+	cd ../proto && $(BUF) generate --template buf.gen.go.yaml
+
+test-core: prepare
 	$(COMPOSE) -f docker-compose.test.yml up --build --abort-on-container-exit --exit-code-from test-runner
 
-test-federation:
+test-federation: prepare
 	$(COMPOSE) -f docker-compose.test.yml -f docker-compose.federation.yml up --build --abort-on-container-exit --exit-code-from test-runner
 
-test-nats:
+test-nats: prepare
 	$(COMPOSE) -f docker-compose.test.yml -f docker-compose.nats.yml up --build --abort-on-container-exit --exit-code-from test-runner
 
 test-all: test-core test-federation test-nats

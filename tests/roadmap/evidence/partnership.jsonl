@@ -1,0 +1,4 @@
+{"limit": 2, "localJournal": false, "mode": "existing", "outcome": "reused", "steps": ["owner:configure", "caller:preview", "caller:confirm", "caller:preview", "owner:withdraw", "caller:preview"]}
+{"limit": 1, "localJournal": false, "mode": "existing", "outcome": "declined", "steps": ["owner:configure", "caller:preview", "caller:decline", "owner:withdraw", "caller:preview"]}
+{"limit": 2, "localJournal": true, "mode": "invite", "outcome": "reused", "steps": ["owner:configure", "owner:share-ref", "caller:preview", "caller:confirm", "caller:preview", "owner:withdraw", "caller:preview"]}
+{"limit": 1, "localJournal": true, "mode": "invite", "outcome": "declined", "steps": ["owner:configure", "owner:share-ref", "caller:preview", "caller:decline", "owner:withdraw", "caller:preview"]}

@@ -1,0 +1,18 @@
+{"checks": 2, "jobs": 1, "mode": "unique", "name": "C73", "states": ["recover"]}
+{"case": "C74", "checks": 0, "jobs": 0, "mode": "unique", "name": "never", "states": ["unknown"]}
+{"case": "C74", "checks": 2, "jobs": 1, "mode": "unique", "name": "late", "states": ["recover"]}
+{"case": "C74", "checks": 2, "jobs": 1, "mode": "unique", "name": "delayed-index", "states": ["unknown", "recover"]}
+{"checks": 2, "jobs": 1, "mode": "opaque", "name": "C75", "states": ["unknown"]}
+{"checks": 2, "jobs": 1, "mode": "query", "name": "C76", "states": ["recover"]}
+{"checks": 2, "jobs": 1, "mode": "unique", "name": "restart", "states": ["recover"]}
+{"checks": 4, "jobs": 2, "mode": "query", "name": "ambiguous", "states": ["unknown"]}
+{"checks": 2, "jobs": 1, "mode": "unique", "name": "read-lost", "states": ["denied"]}
+{"checks": 2, "decision": "use", "name": "C77", "state": "adopt"}
+{"checks": 2, "decision": "decline", "name": "C78", "state": "superseded"}
+{"checks": 2, "decision": "defer", "name": "C79", "state": "recheck"}
+{"checks": 2, "decision": "request-evidence", "name": "C80", "state": "insufficient"}
+{"checks": 2, "decision": "use", "name": "C81", "state": "rollback"}
+{"checks": 2, "decision": "decline", "name": "C82", "state": "invalid"}
+{"checks": 1, "decision": "use", "name": "reuse", "state": "adopt"}
+{"checks": 0, "name": "stale-base", "state": "denied"}
+{"checks": 0, "name": "other-base", "state": "denied"}

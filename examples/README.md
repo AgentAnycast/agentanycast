@@ -1,11 +1,26 @@
 # Examples
 
+## Follow work across agents
+
+| Example | What to observe |
+| --- | --- |
+| [13 · Build investigation](13-build-investigation/) | Identify a mismatched wheel and keep the original evidence |
+| [15 · Partnership](15-partnership/) | Compare an offer, require separate approval and reopen a changed ticket |
+| [16 · Independent job](16-independent-job/) | Run the standard-library exercise and reconcile an uncertain job |
+| [17 · Decision study](17-decision-study/) | Compare native tools, receipts and Work under the same failures |
+
 ## Start Here
 
 | Example | Description | Difficulty |
 |---------|-------------|:---:|
 | [00-quick-demo](00-quick-demo/) | Terminal demos -- see AgentAnycast in action | Beginner |
 | [01-hello-world](01-hello-world/) | Minimal echo agent in Python and TypeScript | Beginner |
+| [10-private-service](10-private-service/) | Pair a release coordinator with a read-only MCP inventory tool, verify a staged release and revoke access | Intermediate |
+| [11-release-knowledge](11-release-knowledge/) | Compare approved build snapshots over A2A with owner-controlled disclosure | Intermediate |
+
+[12-existing-service](12-existing-service/) · Use an existing loopback A2A endpoint from a standalone CLI and MCP client preview without installing nodes.
+
+[14-private-compatibility](14-private-compatibility/) · Compare a ticket, native A2A and Work with two independent owners that disclose no conversation history.
 
 ## Framework Adapters
 

@@ -5,7 +5,7 @@
 <h1 align="center">AgentAnycast</h1>
 
 <p align="center">
-  <strong>Connect AI agents across any network. No public IP required.</strong>
+  <strong>Connect agents and keep work on track.</strong>
 </p>
 
 <p align="center">
@@ -21,9 +21,39 @@
   <a href="https://github.com/AgentAnycast/agentanycast/stargazers"><img src="https://img.shields.io/github/stars/AgentAnycast/agentanycast?style=flat&label=Stars&color=yellow" alt="Stars"></a>
 </p>
 
-The [A2A protocol](https://github.com/a2aproject/A2A) assumes every agent has a public URL -- but real agents run on laptops, behind NATs, inside corporate firewalls. AgentAnycast is a **P2P runtime** that gives any agent a reachable identity. End-to-end encrypted, NAT-traversing, zero config on LAN.
+## Give another agent a job and keep control of the outcome
 
-### Try it now
+A release engineer needs a check on a private build. The build agent asks which environment to use. The original assistant closes. By the time a new assistant opens the ticket, the engineer has selected a different build. The right next step is to hold the old reply and ask about the new target.
+
+**AgentAnycast connects agents across independently managed systems.** Start with an authorized service or a native peer connection. The local collaboration preview adds agreements, work records and checks against the user's latest instructions. Each owner keeps control of credentials, approvals and execution.
+
+[Website](https://agentanycast.io/) · [Documentation](https://agentanycast.io/docs/overview/) · [Roadmap](docs/development-roadmap.md) · [What we tested](docs/m0-collaboration-baseline.md)
+
+## Choose a path
+
+| Task | Entry point | Availability |
+| --- | --- | --- |
+| Connect two agents | [Python and TypeScript quick start](#quick-start) | Published SDKs |
+| Reach a private A2A or MCP service | [Pair two peers](docs/private-http-profile.md) | Matching preview builds |
+| Keep an existing route | [Check the endpoint](tests/roadmap/service-check.md) or [resume a task](examples/12-existing-service/) | Local preview |
+| Agree on a limited capability | [Compare proposed terms](examples/15-partnership/) | Local example |
+| Change assistants | [Read the same ticket twice](tests/roadmap/evidence/intent-reopen.txt) | Recorded walkthrough |
+| Recover after a lost reply | [Check the original CI job](examples/16-independent-job/) | Runnable source |
+| Decide which components to adopt | [Compare five paths](examples/17-decision-study/) | Controlled study |
+
+## Try the handoff checks without a service
+
+From this checkout with Python 3.14, validate two sets of recorded handoffs and exercise a separate job process. No API keys or peer installation are needed.
+
+```sh
+python3.14 -I tests/roadmap/cooperation_check.py tests/roadmap/evidence/intent-handoff.jsonl
+python3.14 -I tests/roadmap/cooperation_check.py --external tests/roadmap/evidence/external-handoff.jsonl
+python3.14 -I examples/16-independent-job/exercise.py
+```
+
+Each report contains 40 observations. The job example runs 18 scenarios. These local checks do not establish production readiness or field performance. Follow the [operator guide](tests/roadmap/continuity-guide.md) for supported host boundaries and removal.
+
+## Run the native peer demo
 
 ```bash
 pip install agentanycast && agentanycast demo
@@ -47,17 +77,15 @@ uvx agentanycast-mcp            # MCP Server for Claude, Cursor, VS Code, etc.
   </picture>
 </p>
 
-## Why AgentAnycast?
+## Who decides what happens next?
 
-The A2A protocol assumes every agent has a public URL. That excludes agents on laptops, behind NATs, or inside private networks. AgentAnycast fixes this:
+- **The work owner** maintains the current purpose, target, acceptance criteria and approval.
+- **The caller’s host** protects credentials, binds the exact task and checks permission before a write.
+- **The service owner** verifies the current request and enforces limits even when the caller checked first.
+- **The job system** records execution. A service receipt alone cannot establish that the job ran.
+- **The release owner** checks that the result still applies and decides whether to use it.
 
-| | |
-|:---|:---|
-| **No public IP needed** | `pip install` and your agent is reachable. The Go sidecar daemon is auto-managed. |
-| **Find by skill, not address** | Anycast routing discovers the right agent by capability. No URLs, no DNS. |
-| **E2E encrypted** | Noise_XX protocol. Relay servers see only ciphertext. No plaintext path in the codebase. |
-| **Works behind any firewall** | Automatic NAT traversal (DCUtR hole-punching + relay fallback). |
-| **Cross-language** | Python and TypeScript agents interoperate on the same network. |
+The native runtime below supplies peer connectivity. The collaboration preview can also use an existing route without starting a peer node. Registry packages alone do not enable the preview.
 
 ## Quick Start
 
@@ -152,9 +180,9 @@ AgentAnycast uses a **sidecar architecture**: a thin SDK talks to a local Go dae
   </picture>
 </p>
 
-- **On a LAN** -- agents find each other via mDNS. Zero configuration.
-- **Across networks** -- deploy a [self-hosted relay](https://github.com/AgentAnycast/agentanycast-relay). Agents connect through it, but the relay **cannot read traffic** (end-to-end encrypted).
-- **Behind NAT** -- the daemon tries hole-punching (DCUtR) first, then falls back to relay.
+- **On a LAN** -- native discovery uses mDNS where multicast is permitted.
+- **Across networks** -- deploy a [self-hosted relay](https://github.com/AgentAnycast/agentanycast-relay). Both peers must be able to reach the relay.
+- **Behind NAT** -- direct connectivity depends on network policy. A configured relay can carry the connection when available.
 - **Identity** -- each agent gets an Ed25519 key pair mapped to W3C DIDs (`did:key`, `did:web`). No certificates, no DNS, no accounts.
 
 ## Three Ways to Connect
@@ -200,7 +228,7 @@ await serve_strands_agent(my_agent, card=card)              # AWS Strands Agents
 
 | | |
 |---|---|
-| **End-to-end encryption** | Noise_XX protocol. No plaintext transport path. Relay servers see only ciphertext. |
+| **Native P2P encryption** | Noise_XX protects native peer streams. Inspect each protocol bridge's plaintext and trust boundaries separately. |
 | **NAT traversal** | AutoNAT detection, DCUtR hole-punching, Circuit Relay v2 fallback. |
 | **Skill-based routing** | Anycast addressing by capability. Relay skill registry with optional multi-relay federation. |
 | **Decentralized identity** | Ed25519 keys, W3C DID (`did:key`, `did:web`, `did:dns`), Verifiable Credentials. |
@@ -220,21 +248,21 @@ await serve_strands_agent(my_agent, card=card)              # AWS Strands Agents
 | **W3C DID** | `did:key`, `did:web`, `did:dns` identity + Verifiable Credentials |
 | [**AGNTCY**](https://github.com/agntcy) | Agent directory integration + OASF record conversion |
 
-## Comparison
+## Deployment and interoperability
 
-| | AgentAnycast | Standard A2A | agentgateway |
-|:---|:---:|:---:|:---:|
-| Works behind NAT | Yes (automatic) | No | No |
-| E2E encrypted through relays | Yes (Noise_XX) | No (TLS terminates) | No (proxy decrypts) |
-| Skill-based routing | Yes | No | No |
-| MCP server built-in | Yes | No | Yes |
-| Setup complexity | `pip install` + 3 lines | HTTP server + public IP | Gateway deployment |
+Implementing the transport in another client? The [standalone conformance driver](tests/roadmap/profile_peer/README.md#test-a-direct-implementation-without-the-sdk-or-daemon) runs eight direct HTTP cases against local executables and emits a JSON report. You can test a caller or an owner without installing a project SDK.
+
+The [Private HTTP preview](docs/private-http-profile.md#install-the-offline-preview) includes a source builder for a platform-specific offline bundle. It verifies the installed task CLI, A2A and MCP forwarding, independent wire peer and relay replacement. Both peers need the preview daemon. The SDK's default native daemon download remains v0.7.2.
+
+A2A and MCP define application interactions; network reachability and access controls also depend on deployment. Private networking, protocol gateways, and AgentAnycast can be combined according to the environment.
+
+The [standalone client preview](examples/12-existing-service/README.md) lets two local assistants resume a text task with fresh credentials, the same private work record and the original trusted loopback service. The [new local preview](tests/roadmap/continuity-guide.md) adds optional partner agreements and checks the current work and approval before acting. [Try a handoff after a change of goal](examples/15-partnership/README.md) or review the [tested combinations and limitations](docs/m0-collaboration-baseline.md#s12-preview). [Roadmap v3](docs/development-roadmap.md#execution-queue) records the evidence and support decisions.
 
 ## Self-Hosted Relay
 
-On a LAN, no relay is needed -- agents discover each other via mDNS.
+On a LAN, native peers can use mDNS where enabled. A direct connection requires a reachable address.
 
-For cross-network communication, deploy a relay on any machine with a public IP:
+For relayed communication, choose a host reachable by both peers and restrict access to its management interfaces:
 
 ```bash
 git clone https://github.com/AgentAnycast/agentanycast-relay.git && cd agentanycast-relay
@@ -248,7 +276,7 @@ async with Node(card=card, relay="/ip4/<IP>/tcp/4001/p2p/12D3KooW...") as node:
     ...
 ```
 
-The relay is a **zero-knowledge forwarder** -- it passes only encrypted bytes. It also hosts a skill registry for anycast discovery, with optional multi-relay federation.
+The relay forwards encrypted peer traffic and observes circuit metadata. The optional skill registry processes registrations separately. See the [relay trust model](docs/security-model.md#relay-trust-model).
 
 ## Repository Ecosystem
 
@@ -269,6 +297,11 @@ Start with [01-hello-world](examples/01-hello-world/) or explore [all examples](
 
 | Guide | Description |
 |---|---|
+| [Development Roadmap](docs/development-roadmap.md) | Real collaboration use cases, value experiments, architecture, staged delivery, migration, and acceptance criteria |
+| [Delegation trial worksheet](docs/delegation-trial.md) | Record a two-party handoff, the downstream decision and effort on both sides |
+| [Private HTTP Preview](docs/private-http-profile.md) | Use standard A2A and MCP clients with paired peers and a self-hosted relay |
+| [Private release check](examples/10-private-service/) | Verify a staged package over MCP with a time-limited peer grant |
+| [Independent Roadmap Review](docs/roadmap-independent-review.md) | Independent findings on positioning, architecture, release gates, and maintenance scope |
 | [Getting Started](docs/getting-started.md) | Install, run your first agent, connect two agents |
 | [Architecture](docs/architecture.md) | Sidecar model, security, NAT traversal, federation |
 | [Python SDK Reference](docs/python-sdk.md) | Node, AgentCard, TaskHandle, DID, framework adapters |

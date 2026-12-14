@@ -1,0 +1,5 @@
+{"engine": "python", "oldService": false, "result": "legacy-readable"}
+{"engine": "node", "oldService": false, "result": "legacy-readable"}
+{"engine": "python", "oldService": true, "result": "intent-blocks-downgrade"}
+{"engine": "node", "oldService": true, "result": "intent-blocks-downgrade"}
+{"case": "C88", "stale": "denied", "fresh": "denied", "terminated": "denied"}
